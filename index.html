@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +15,7 @@
 
 <header>
     <nav class="navbar">
-        <a href="#home" class="logo"> Campus<span>Canteen</span></a>
+        <a href="#home" class="logo">Campus<span>Canteen</span></a>
 
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
@@ -32,7 +33,9 @@
 
     <!-- HOME SECTION -->
     <section id="home" class="hero">
+
         <div class="hero-content">
+
             <p class="tagline">INTERACTIVE JAVASCRIPT LAB TASK – 03</p>
 
             <h1>Welcome to Campus Canteen</h1>
@@ -44,16 +47,23 @@
 
             <a href="#variables" class="primary-btn">Explore JavaScript</a>
             <a href="#menu" class="secondary-btn">Order Food</a>
+
         </div>
+
     </section>
 
 
-    <!-- VARIABLES AND SCOPE -->
+    <!-- MODULE 1: VARIABLES AND SCOPE -->
     <section id="variables" class="section">
+
         <div class="section-heading">
+
             <p class="tagline">MODULE 1</p>
+
             <h2>JavaScript Variables & Scope</h2>
+
             <p>Understand how JavaScript stores and accesses data.</p>
+
         </div>
 
         <h3>Variable Declarations</h3>
@@ -61,31 +71,46 @@
         <div class="card-grid">
 
             <div class="concept-card">
+
                 <h3>var</h3>
+
                 <p>Function-scoped variable that can be redeclared and reassigned.</p>
+
                 <button class="outline-btn"
                     onclick="showDemo('var')">Explore var</button>
+
             </div>
 
             <div class="concept-card">
+
                 <h3>let</h3>
+
                 <p>Block-scoped variable that can be reassigned but not redeclared in the same scope.</p>
+
                 <button class="outline-btn"
                     onclick="showDemo('let')">Explore let</button>
+
             </div>
 
             <div class="concept-card">
+
                 <h3>const</h3>
+
                 <p>Block-scoped variable that cannot be reassigned.</p>
+
                 <button class="outline-btn"
                     onclick="showDemo('const')">Explore const</button>
+
             </div>
 
         </div>
 
         <div id="variableDemo" class="demo-box">
+
             <h3>Select a variable concept</h3>
+
             <p>The definition and code demonstration will appear here.</p>
+
         </div>
 
 
@@ -94,124 +119,156 @@
         <div class="card-grid">
 
             <div class="concept-card">
+
                 <h3>Global Scope</h3>
+
                 <p>A variable declared outside functions and blocks.</p>
+
                 <button class="outline-btn"
                     onclick="showScope('global')">Explore</button>
+
             </div>
 
             <div class="concept-card">
+
                 <h3>Function Scope</h3>
+
                 <p>Variables accessible within the function where they are declared.</p>
+
                 <button class="outline-btn"
                     onclick="showScope('function')">Explore</button>
+
             </div>
 
             <div class="concept-card">
+
                 <h3>Block Scope</h3>
+
                 <p>Variables declared using let or const inside a block.</p>
+
                 <button class="outline-btn"
                     onclick="showScope('block')">Explore</button>
+
             </div>
 
             <div class="concept-card">
+
                 <h3>Lexical Scope</h3>
+
                 <p>An inner function can access variables from its outer function.</p>
+
                 <button class="outline-btn"
                     onclick="showScope('lexical')">Explore</button>
+
             </div>
 
         </div>
 
         <div id="scopeDemo" class="demo-box">
+
             <h3>Select a scope type</h3>
+
             <p>The scope explanation and demonstration will appear here.</p>
+
         </div>
+
     </section>
 
 
-    <!-- FUNCTIONS -->
+    <!-- MODULE 2: FUNCTIONS -->
     <section id="functions" class="section alternate">
-        <div class="section-heading">
-            <p class="tagline">MODULE 2</p>
-            <h2>JavaScript Functions</h2>
-            <p>Explore different ways to create and execute functions.</p>
+    <div class="section-heading">
+        <p class="tagline">MODULE 2</p>
+        <h2>JavaScript Functions</h2>
+        <p>Explore different ways to create and execute functions.</p>
+    </div>
+
+    <div class="card-grid">
+        <div class="concept-card">
+            <h3>Function Declaration</h3>
+            <p>A function defined using the function keyword.</p>
+            <button class="outline-btn"
+                onclick="showFunctionDemo('declaration')">Explore</button>
         </div>
 
-        <div class="card-grid">
-
-            <div class="concept-card">
-                <h3>Function Declaration</h3>
-                <p>A function defined using the function keyword.</p>
-                <button class="outline-btn"
-                    onclick="runFunctionDemo('declaration')">Execute</button>
-            </div>
-
-            <div class="concept-card">
-                <h3>Function Expression</h3>
-                <p>A function stored inside a variable.</p>
-                <button class="outline-btn"
-                    onclick="runFunctionDemo('expression')">Execute</button>
-            </div>
-
-            <div class="concept-card">
-                <h3>Arrow Function</h3>
-                <p>A shorter syntax for writing functions.</p>
-                <button class="outline-btn"
-                    onclick="runFunctionDemo('arrow')">Execute</button>
-            </div>
-
-            <div class="concept-card">
-                <h3>Anonymous Function</h3>
-                <p>A function without a name.</p>
-                <button class="outline-btn"
-                    onclick="runFunctionDemo('anonymous')">Execute</button>
-            </div>
-
-            <div class="concept-card">
-                <h3>IIFE</h3>
-                <p>An Immediately Invoked Function Expression.</p>
-                <button class="outline-btn"
-                    onclick="runFunctionDemo('iife')">Execute</button>
-            </div>
-
+        <div class="concept-card">
+            <h3>Function Expression</h3>
+            <p>A function stored inside a variable.</p>
+            <button class="outline-btn"
+                onclick="showFunctionDemo('expression')">Explore</button>
         </div>
 
-        <div id="functionOutput" class="output-box">
-            Function output will appear here.
+        <div class="concept-card">
+            <h3>Arrow Function</h3>
+            <p>A shorter syntax for writing functions.</p>
+            <button class="outline-btn"
+                onclick="showFunctionDemo('arrow')">Explore</button>
         </div>
-    </section>
 
+        <div class="concept-card">
+            <h3>Anonymous Function</h3>
+            <p>A function without a name.</p>
+            <button class="outline-btn"
+                onclick="showFunctionDemo('anonymous')">Explore</button>
+        </div>
 
-    <!-- EVENTS -->
+        <div class="concept-card">
+            <h3>IIFE</h3>
+            <p>An Immediately Invoked Function Expression.</p>
+            <button class="outline-btn"
+                onclick="showFunctionDemo('iife')">Explore</button>
+        </div>
+    </div>
+
+    <div id="functionDemo"></div>
+</section>
+
+    <!-- MODULE 3: EVENTS -->
     <section id="events" class="section">
+
         <div class="section-heading">
+
             <p class="tagline">MODULE 3</p>
+
             <h2>JavaScript Events</h2>
+
             <p>Events allow JavaScript to respond to user actions.</p>
+
         </div>
 
         <div class="demo-grid">
 
             <div class="demo-box">
+
                 <h3>Mouse Events</h3>
+
                 <button id="mouseTest" class="primary-btn">
                     Interact with Me
                 </button>
+
                 <p id="mouseOutput">Try clicking or hovering over the button.</p>
+
             </div>
 
+
             <div class="demo-box">
+
                 <h3>Keyboard Events</h3>
+
                 <input type="text" id="keyboardInput"
                     placeholder="Type something here">
+
                 <p id="keyboardOutput">Your keyboard events will appear here.</p>
+
             </div>
 
+
             <div class="demo-box">
+
                 <h3>Form Events</h3>
 
                 <form id="demoForm">
+
                     <input type="text" id="demoName"
                         placeholder="Enter your name" required>
 
@@ -221,106 +278,121 @@
                     <button type="submit" class="primary-btn">
                         Submit Form
                     </button>
+
                 </form>
 
                 <p id="formOutput">Form event output will appear here.</p>
+
             </div>
 
+
             <div class="demo-box">
+
                 <h3>Search Event</h3>
 
                 <input type="text" id="searchInput"
                     placeholder="Search food items">
 
                 <p id="searchOutput">Start typing to test the input event.</p>
+
             </div>
 
         </div>
+
     </section>
 
 
-    <!-- EVENT TRIGGERS -->
-    <section id="triggers" class="section alternate">
-        <div class="section-heading">
-            <p class="tagline">MODULE 4</p>
-            <h2>Event Handling & Triggers</h2>
-            <p>Learn how JavaScript handles and triggers events.</p>
+   <section id="triggers" class="section alternate">
+    <div class="section-heading">
+        <p class="tagline">MODULE 4</p>
+        <h2>Event Handling & Triggers</h2>
+        <p>Learn how JavaScript handles and triggers events.</p>
+    </div>
+
+    <div class="card-grid">
+        <div class="concept-card">
+            <h3>addEventListener()</h3>
+            <p>Attaches an event handler to an element.</p>
+            <button class="outline-btn"
+                onclick="showTriggerDemo('listener')">Explore</button>
         </div>
 
-        <div class="card-grid">
-
-            <div class="concept-card">
-                <h3>addEventListener()</h3>
-                <p>Attaches an event handler to an element.</p>
-                <button id="listenerButton" class="outline-btn">
-                    Test Event Listener
-                </button>
-            </div>
-
-            <div class="concept-card">
-                <h3>Programmatic click()</h3>
-                <p>Triggers a click event through JavaScript.</p>
-                <button id="autoClickButton" class="outline-btn">
-                    Auto Trigger Click
-                </button>
-            </div>
-
-            <div class="concept-card">
-                <h3>removeEventListener()</h3>
-                <p>Removes an attached event listener.</p>
-                <button id="removeListenerButton" class="outline-btn">
-                    Remove Event Listener
-                </button>
-            </div>
-
-            <div class="concept-card">
-                <h3>CustomEvent()</h3>
-                <p>Creates and dispatches a custom event.</p>
-                <button id="customEventButton" class="outline-btn">
-                    Generate Custom Event
-                </button>
-            </div>
-
+        <div class="concept-card">
+            <h3>Programmatic click()</h3>
+            <p>Triggers a click event through JavaScript.</p>
+            <button class="outline-btn"
+                onclick="showTriggerDemo('click')">Explore</button>
         </div>
 
-        <div id="triggerOutput" class="output-box">
-            Event trigger results will appear here.
+        <div class="concept-card">
+            <h3>removeEventListener()</h3>
+            <p>Removes an attached event listener.</p>
+            <button class="outline-btn"
+                onclick="showTriggerDemo('remove')">Explore</button>
         </div>
-    </section>
 
+        <div class="concept-card">
+            <h3>CustomEvent()</h3>
+            <p>Creates and dispatches a custom event.</p>
+            <button class="outline-btn"
+                onclick="showTriggerDemo('custom')">Explore</button>
+        </div>
+    </div>
 
-    <!-- POPUP BOXES -->
+    <div id="triggerDemo"></div>
+</section>
+
+    <!-- MODULE 5: POPUP BOXES -->
     <section id="popups" class="section">
+
         <div class="section-heading">
+
             <p class="tagline">MODULE 5</p>
+
             <h2>JavaScript Popup Boxes</h2>
+
             <p>Explore the three built-in JavaScript popup methods.</p>
+
         </div>
 
         <div class="card-grid">
 
             <div class="concept-card">
+
                 <h3>alert()</h3>
+
                 <p>Displays a message with an OK button.</p>
+
                 <button class="primary-btn" onclick="showAlert()">
                     Try Alert
                 </button>
+
             </div>
 
+
             <div class="concept-card">
+
                 <h3>confirm()</h3>
+
                 <p>Displays OK and Cancel buttons and returns a Boolean value.</p>
+
                 <button class="primary-btn" onclick="showConfirm()">
                     Try Confirm
                 </button>
+
             </div>
 
+
             <div class="concept-card">
+
                 <h3>prompt()</h3>
+
                 <p>Asks the user to enter information.</p>
+
                 <button class="primary-btn" onclick="showPrompt()">
                     Try Prompt
                 </button>
+
             </div>
 
         </div>
@@ -328,20 +400,47 @@
         <div id="popupOutput" class="output-box">
             Popup results will appear here.
         </div>
+
     </section>
 
 
-    <!-- FOOD MENU -->
+    <!-- FOOD MENU AND CART -->
     <section id="menu" class="section alternate">
+
         <div class="section-heading">
+
             <p class="tagline">MINI PROJECT</p>
+
             <h2>Campus Food Menu</h2>
+
             <p>Choose your favourite food and add it to your cart.</p>
+
         </div>
+
+
+        <!-- FOOD SEARCH -->
+        <div class="menu-search">
+
+            <input
+                type="search"
+                id="foodSearch"
+                placeholder="Search for burgers, snacks, meals..."
+            >
+
+        </div>
+
+
+        <!-- FOOD CATEGORIES -->
+        <div id="categoryButtons" class="category-buttons"></div>
+
+        <p id="menuMessage" class="menu-message"></p>
 
         <div id="foodList" class="food-grid"></div>
 
+
+        <!-- SHOPPING CART -->
         <div class="cart-section">
+
             <h2>Your Shopping Cart</h2>
 
             <div id="cartItems">
@@ -349,11 +448,15 @@
             </div>
 
             <div class="bill-details">
+
                 <p>Subtotal: <span id="subtotal">₹0.00</span></p>
+
                 <p>GST (5%): <span id="gst">₹0.00</span></p>
+
                 <p>Discount: <span id="discount">₹0.00</span></p>
 
                 <h3>Total Amount: <span id="total">₹0.00</span></h3>
+
             </div>
 
             <button id="placeOrderButton" class="primary-btn">
@@ -367,15 +470,29 @@
             <div id="orderOutput" class="output-box">
                 Your order details will appear here.
             </div>
+
         </div>
+
     </section>
 
 </main>
-<button id="backToTop" title="Back to Top"> &uarr;</button>
+
+
+<!-- BACK TO TOP BUTTON -->
+<button id="backToTop" title="Back to Top" aria-label="Back to Top">
+    &uarr;
+</button>
+
+
+<!-- FOOTER -->
 <footer>
+
     <h3>Campus Canteen</h3>
+
     <p>Interactive JavaScript Lab Task – 03</p>
+
     <p>© <span id="year"></span> Campus Canteen. All rights reserved.</p>
+
 </footer>
 
 </body>

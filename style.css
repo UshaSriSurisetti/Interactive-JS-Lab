@@ -140,6 +140,11 @@ header {
     font-size: 150px;
 }
 
+
+/* =========================
+   BUTTONS
+========================= */
+
 .primary-btn,
 .secondary-btn,
 .outline-btn,
@@ -379,6 +384,66 @@ form button {
 
 
 /* =========================
+   FOOD SEARCH BAR
+========================= */
+
+.menu-search {
+    max-width: 650px;
+    margin: 0 auto 25px;
+}
+
+.menu-search input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid var(--border);
+    border-radius: 30px;
+    font-size: 16px;
+    background: var(--white);
+}
+
+.menu-search input:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+
+/* =========================
+   CATEGORY BUTTONS
+========================= */
+
+.category-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.category-btn {
+    padding: 10px 22px;
+    border: 1px solid var(--primary);
+    border-radius: 25px;
+    background: var(--white);
+    color: var(--primary);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.menu-message {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+
+/* =========================
    CART
 ========================= */
 
@@ -456,6 +521,36 @@ form button {
 
 
 /* =========================
+   BACK TO TOP BUTTON
+========================= */
+
+#backToTop {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    z-index: 999;
+    transition: 0.3s;
+}
+
+#backToTop:hover {
+    background: var(--secondary);
+    color: var(--primary-dark);
+    transform: translateY(-4px);
+}
+
+
+/* =========================
    FOOTER
 ========================= */
 
@@ -500,6 +595,7 @@ footer p {
     .hero-icon {
         font-size: 100px;
     }
+
 }
 
 @media (max-width: 650px) {
@@ -531,27 +627,10 @@ footer p {
     .bill-details h3 {
         font-size: 17px;
     }
-}
-#backToTop{
-    display:none;
-    position: fixed;
-    bottom:25px;
-    right:25px;
-    background:var(--primary);
-    color:var(--white);
-    border:none;
-    border-radius: 50%;
-    width:48px;
-    height: 48px;
-    font-size:25px;
-    font-weight:bold;
-    cursor: pointer;
-    box-shadow:var(--shadow);
-    z-index:999;
-    transition: 0.3s;
-}
-#backToTop:hover{
-    background:var(--secondary);
-    color:var(--primary-dark);
-    transform:translateY(-4px);
+
+    .category-btn {
+        padding: 9px 15px;
+        font-size: 13px;
+    }
+
 }

@@ -220,69 +220,120 @@ function executeScope(type) {
    MODULE 2: FUNCTIONS
 ================================== */
 
-function runFunctionDemo(type) {
+const functionExamples = {
+    declaration: {
+        title: "Function Declaration",
+        definition: "A function declaration defines a function using the function keyword. It can be called by using its name.",
+        code: `function calculateSubtotal() {
+    return 80 + 60;
+}
 
-    let result = "";
-
-    switch (type) {
-
-        case "declaration":
-
+console.log(calculateSubtotal());`,
+        execute: function () {
             function calculateSubtotal() {
                 return 80 + 60;
             }
+            return calculateSubtotal();
+        }
+    },
 
-            result = calculateSubtotal();
+    expression: {
+        title: "Function Expression",
+        definition: "A function expression stores a function inside a variable. The function can be called using that variable.",
+        code: `const calculateGST = function(amount) {
+    return amount * 0.05;
+};
 
-            break;
-
-
-        case "expression":
-
+console.log(calculateGST(200));`,
+        execute: function () {
             const calculateGST = function (amount) {
                 return amount * 0.05;
             };
+            return calculateGST(200);
+        }
+    },
 
-            result = calculateGST(200);
+    arrow: {
+        title: "Arrow Function",
+        definition: "An arrow function is a shorter way of writing a function using the => symbol.",
+        code: `const calculateDiscount = amount => amount * 0.10;
 
-            break;
-
-
-        case "arrow":
-
+console.log(calculateDiscount(500));`,
+        execute: function () {
             const calculateDiscount = amount => amount * 0.10;
+            return calculateDiscount(500);
+        }
+    },
 
-            result = calculateDiscount(500);
+    anonymous: {
+        title: "Anonymous Function",
+        definition: "An anonymous function is a function without a name. It is often assigned to a variable or used as a callback.",
+        code: `const displayMessage = function() {
+    return "Welcome to Campus Canteen!";
+};
 
-            break;
-
-
-        case "anonymous":
-
+console.log(displayMessage());`,
+        execute: function () {
             const displayMessage = function () {
                 return "Welcome to Campus Canteen!";
             };
+            return displayMessage();
+        }
+    },
 
-            result = displayMessage();
+    iife: {
+        title: "IIFE",
+        definition: "IIFE stands for Immediately Invoked Function Expression. It executes immediately after it is created.",
+        code: `const result = (function() {
+    return "IIFE executed immediately!";
+})();
 
-            break;
-
-
-        case "iife":
-
-            result = (function () {
+console.log(result);`,
+        execute: function () {
+            return (function () {
                 return "IIFE executed immediately!";
             })();
-
-            break;
-
+        }
     }
+};
 
-    document.getElementById("functionOutput").textContent =
-        "Function Output: " + result;
 
+// Display the selected function concept
+function showFunctionDemo(type) {
+    const example = functionExamples[type];
+
+    document.getElementById("functionDemo").innerHTML = `
+        <div class="demo-box">
+            <h3>${example.title}</h3>
+
+            <p class="definition">
+                ${example.definition}
+            </p>
+
+            <h4>Source Code:</h4>
+
+            <pre><code>${example.code}</code></pre>
+
+            <button class="primary-btn"
+                onclick="executeFunctionDemo('${type}')">
+                Execute
+            </button>
+
+            <div id="functionDemoOutput" class="output">
+                Output will appear here.
+            </div>
+        </div>
+    `;
 }
 
+
+// Execute the selected function
+function executeFunctionDemo(type) {
+    const result = functionExamples[type].execute();
+
+    document.getElementById("functionDemoOutput").textContent =
+        "Function Output: " + result;
+}
 
 /* ==================================
    MODULE 3: EVENTS
@@ -376,7 +427,7 @@ demoForm.addEventListener("submit", function (event) {
 });
 
 
-// Search input event
+// Search input event demonstration
 
 const searchInput = document.getElementById("searchInput");
 
@@ -392,68 +443,179 @@ searchInput.addEventListener("input", function () {
 });
 
 
-/* ==================================
-   MODULE 4: EVENT HANDLING AND TRIGGERS
-================================== */
+// MODULE 4: EVENT HANDLING & TRIGGERS
 
-const listenerButton = document.getElementById("listenerButton");
+function showTriggerDemo(type) {
 
-const triggerOutput = document.getElementById("triggerOutput");
+    const examples = {
+        listener: {
+            title: "addEventListener()",
+            definition: "addEventListener() attaches an event handler to an HTML element. The function executes when the specified event occurs.",
+            code: `button.addEventListener("click", function() {
+    output.textContent = "Button clicked!";
+});`
+        },
 
-function listenerFunction() {
+        click: {
+            title: "Programmatic click()",
+            definition: "The click() method triggers a click event on an HTML element programmatically using JavaScript.",
+            code: `button.addEventListener("click", function() {
+    output.textContent = "Click event triggered!";
+});
 
-    triggerOutput.textContent =
-        "addEventListener(): The button click event was successfully triggered.";
+button.click();`
+        },
 
+        remove: {
+            title: "removeEventListener()",
+            definition: "removeEventListener() removes an event handler that was previously attached using addEventListener().",
+            code: `button.removeEventListener("click", handleClick);`
+        },
+
+        custom: {
+            title: "CustomEvent()",
+            definition: "CustomEvent() creates a custom event. It can carry additional information using the detail property.",
+            code: `const event = new CustomEvent("canteenEvent", {
+    detail: {
+        message: "Welcome to Campus Canteen!"
+    }
+});
+
+document.dispatchEvent(event);`
+        }
+    };
+
+    const example = examples[type];
+
+    document.getElementById("triggerDemo").innerHTML = `
+        <div class="demo-box">
+            <h3>${example.title}</h3>
+
+            <p class="definition">
+                ${example.definition}
+            </p>
+
+            <h4>Source Code:</h4>
+
+            <pre><code>${example.code}</code></pre>
+
+            <button class="primary-btn"
+                onclick="executeTriggerDemo('${type}')">
+                Execute
+            </button>
+
+            <div id="triggerDemoOutput" class="output">
+                Output will appear here.
+            </div>
+        </div>
+    `;
 }
 
-listenerButton.addEventListener("click", listenerFunction);
+
+// Execute the selected event demonstration
+function executeTriggerDemo(type) {
+
+    const output = document.getElementById("triggerDemoOutput");
+
+    if (type === "listener") {
+
+        output.innerHTML = `
+            <p>Click the button below to test the event listener:</p>
+            <button id="listenerTestButton" class="outline-btn">
+                Test Click Event
+            </button>
+            <p id="listenerResult"></p>
+        `;
+
+        const button = document.getElementById("listenerTestButton");
+
+        button.addEventListener("click", function () {
+            document.getElementById("listenerResult").textContent =
+                "addEventListener(): Button click event successfully triggered!";
+        });
+    }
 
 
-// Programmatic click
+    else if (type === "click") {
 
-document.getElementById("autoClickButton").addEventListener("click", function () {
+        output.innerHTML = `
+            <button id="programmaticButton" class="outline-btn">
+                Target Button
+            </button>
+            <p id="programmaticResult"></p>
+        `;
 
-    listenerButton.click();
+        const button = document.getElementById("programmaticButton");
 
-});
+        button.addEventListener("click", function () {
+            document.getElementById("programmaticResult").textContent =
+                "The click event was triggered successfully!";
+        });
 
+        // JavaScript triggers the click automatically
+        button.click();
 
-// Remove event listener
-
-document.getElementById("removeListenerButton").addEventListener("click", function () {
-
-    listenerButton.removeEventListener("click", listenerFunction);
-
-    triggerOutput.textContent =
-        "removeEventListener(): The click event listener has been removed.";
-
-});
+        document.getElementById("programmaticResult").textContent +=
+            " (Triggered using JavaScript click() method.)";
+    }
 
 
-// Custom event
+    else if (type === "remove") {
 
-document.addEventListener("canteenOrderEvent", function (event) {
+        output.innerHTML = `
+            <button id="removeTestButton" class="outline-btn">
+                Test Click Event
+            </button>
 
-    triggerOutput.textContent =
-        "Custom Event received: " + event.detail.message;
+            <button id="removeActionButton" class="primary-btn">
+                Remove Event Listener
+            </button>
 
-});
+            <p id="removeResult"></p>
+        `;
 
-document.getElementById("customEventButton").addEventListener("click", function () {
+        const button = document.getElementById("removeTestButton");
+        const removeButton = document.getElementById("removeActionButton");
+        const result = document.getElementById("removeResult");
 
-    const customEvent = new CustomEvent("canteenOrderEvent", {
-
-        detail: {
-            message: "Welcome to Campus Canteen!"
+        function handleClick() {
+            result.textContent = "Click event is working!";
         }
 
-    });
+        button.addEventListener("click", handleClick);
 
-    document.dispatchEvent(customEvent);
+        removeButton.addEventListener("click", function () {
+            button.removeEventListener("click", handleClick);
+            result.textContent =
+                "removeEventListener(): Event listener successfully removed. Further clicks will not trigger it.";
+        });
+    }
 
-});
 
+    else if (type === "custom") {
+
+        output.innerHTML = `
+            <p id="customEventResult"></p>
+        `;
+
+        const customEvent = new CustomEvent("canteenEvent", {
+            detail: {
+                message: "Welcome to Campus Canteen!"
+            }
+        });
+
+        function handleCustomEvent(event) {
+            document.getElementById("customEventResult").textContent =
+                "Custom Event Received: " + event.detail.message;
+        }
+
+        document.addEventListener("canteenEvent", handleCustomEvent, {
+            once: true
+        });
+
+        document.dispatchEvent(customEvent);
+    }
+}
 
 /* ==================================
    MODULE 5: POPUP BOXES
@@ -499,44 +661,103 @@ function showPrompt() {
    MINI PROJECT: FOOD MENU AND CART
 ================================== */
 
-const foodItems = [
 
-    {
-        id: 1,
-        name: "Veg Fried Rice",
-        price: 80
-    },
+// Food categories
 
-    {
-        id: 2,
-        name: "Chicken Biryani",
-        price: 150
-    },
+const categories = [
 
-    {
-        id: 3,
-        name: "Masala Dosa",
-        price: 60
-    },
-
-    {
-        id: 4,
-        name: "Sandwich",
-        price: 50
-    },
-
-    {
-        id: 5,
-        name: "Fresh Juice",
-        price: 40
-    }
+    "All",
+    "Burgers",
+    "Snacks",
+    "Meals",
+    "Beverages",
+    "Desserts",
+    "Breakfast"
 
 ];
 
 
-// let is used because cart contents change.
+// Food items
+
+const foodItems = [
+
+    { id: 1, name: "Veg Fried Rice", price: 80, category: "Meals" },
+
+    { id: 2, name: "Chicken Biryani", price: 150, category: "Meals" },
+
+    { id: 3, name: "Masala Dosa", price: 60, category: "Breakfast" },
+
+    { id: 4, name: "Sandwich", price: 50, category: "Snacks" },
+
+    { id: 5, name: "Fresh Juice", price: 40, category: "Beverages" },
+
+    { id: 6, name: "Veg Burger", price: 90, category: "Burgers" },
+
+    { id: 7, name: "Chicken Burger", price: 120, category: "Burgers" },
+
+    { id: 8, name: "French Fries", price: 60, category: "Snacks" },
+
+    { id: 9, name: "Samosa", price: 20, category: "Snacks" },
+
+    { id: 10, name: "Chocolate Cake", price: 70, category: "Desserts" },
+
+    { id: 11, name: "Cold Coffee", price: 60, category: "Beverages" },
+
+    { id: 12, name: "Idli", price: 40, category: "Breakfast" }
+
+];
+
+
+// Cart contents
 
 let cart = [];
+
+
+// Selected category and search text
+
+let selectedCategory = "All";
+
+let searchText = "";
+
+
+// Display categories
+
+function displayCategories() {
+
+    const categoryContainer =
+        document.getElementById("categoryButtons");
+
+    categoryContainer.innerHTML = "";
+
+    categories.forEach(function (category) {
+
+        const button = document.createElement("button");
+
+        button.textContent = category;
+
+        button.className = "category-btn";
+
+        if (category === selectedCategory) {
+
+            button.classList.add("active");
+
+        }
+
+        button.addEventListener("click", function () {
+
+            selectedCategory = category;
+
+            displayCategories();
+
+            displayFoodItems();
+
+        });
+
+        categoryContainer.appendChild(button);
+
+    });
+
+}
 
 
 // Display food items
@@ -545,35 +766,71 @@ function displayFoodItems() {
 
     const foodList = document.getElementById("foodList");
 
-    foodList.innerHTML = "";
+    const filteredFoods = foodItems.filter(function (food) {
 
-    foodItems.forEach(function (food) {
+        const matchesCategory =
+            selectedCategory === "All" ||
+            food.category === selectedCategory;
 
-        foodList.innerHTML += `
+        const matchesSearch =
+            food.name.toLowerCase().includes(searchText);
 
-            <div class="food-card">
-
-                <h3>${food.name}</h3>
-
-                <p>Fresh and delicious food.</p>
-
-                <p class="price">₹${food.price}</p>
-
-                <button class="primary-btn"
-                    onclick="addToCart(${food.id})">
-                    Add to Cart
-                </button>
-
-            </div>
-
-        `;
+        return matchesCategory && matchesSearch;
 
     });
+
+    foodList.innerHTML = "";
+
+    if (filteredFoods.length === 0) {
+
+        foodList.innerHTML = "<p>No food items found.</p>";
+
+    } else {
+
+        filteredFoods.forEach(function (food) {
+
+            foodList.innerHTML += `
+
+                <div class="food-card">
+
+                    <h3>${food.name}</h3>
+
+                    <p>${food.category}</p>
+
+                    <p class="price">₹${food.price}</p>
+
+                    <button class="primary-btn"
+                        onclick="addToCart(${food.id})">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+    document.getElementById("menuMessage").textContent =
+        filteredFoods.length + " food item(s) found.";
 
 }
 
 
-// Add food to cart
+// Food search event
+
+document.getElementById("foodSearch")
+    .addEventListener("input", function (event) {
+
+        searchText = event.target.value.toLowerCase().trim();
+
+        displayFoodItems();
+
+    });
+
+
+// Add to cart
 
 function addToCart(id) {
 
@@ -588,8 +845,11 @@ function addToCart(id) {
     } else {
 
         cart.push({
+
             ...food,
+
             quantity: 1
+
         });
 
     }
@@ -606,7 +866,9 @@ function increaseQuantity(id) {
     const item = cart.find(food => food.id === id);
 
     if (item) {
+
         item.quantity++;
+
     }
 
     displayCart();
@@ -704,10 +966,15 @@ function displayCart() {
             cartItem.innerHTML = `
 
                 <div>
+
                     <h4>${item.name}</h4>
+
                     <p>₹${item.price} × ${item.quantity}</p>
+
                     <p>Subtotal: ₹${item.price * item.quantity}</p>
+
                 </div>
+
 
                 <div class="quantity-controls">
 
@@ -718,6 +985,7 @@ function displayCart() {
                     <button onclick="increaseQuantity(${item.id})">+</button>
 
                 </div>
+
 
                 <button class="remove-btn"
                     onclick="removeItem(${item.id})">
@@ -795,9 +1063,11 @@ function placeOrder() {
     }
 
 
-    const total = calculateSubtotal()
-        + calculateGST(calculateSubtotal())
-        - calculateDiscount(calculateSubtotal());
+    const subtotal = calculateSubtotal();
+
+    const total = subtotal
+        + calculateGST(subtotal)
+        - calculateDiscount(subtotal);
 
 
     const orderDetails = cart.map(function (item) {
@@ -868,35 +1138,47 @@ document.getElementById("clearCartButton")
     .addEventListener("click", clearCart);
 
 
-// Initialize the application using IIFE
+/* ==================================
+   BACK TO TOP FUNCTIONALITY
+================================== */
 
-(function initializeCanteen() {
+const backToTopButton = document.getElementById("backToTop");
 
-    displayFoodItems();
 
-    displayCart();
+// Show button after scrolling down
 
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
+window.addEventListener("scroll", function () {
 
-    console.log("Campus Canteen initialized successfully!");
+    if (window.scrollY > 300) {
 
-})();
+        backToTopButton.style.display = "block";
 
-/*BACK TO TOP FUNCTIONALITY */
-const backToTopButton =document.getElementById("backToTop");
-window.addEventListener("scroll",function(){
-    if(window.scrollY>300){
-        backToTopButton.style.display="block";
+    } else {
+
+        backToTopButton.style.display = "none";
+
     }
-    else{
-        backToTopButton.style.display="none";
-    }
+
 });
-//Scroll to the top when clicked
-backToTopButton.addEventListener("click",function(){
+
+
+// Scroll to the top when clicked
+
+backToTopButton.addEventListener("click", function () {
+
     window.scrollTo({
-        top:0,
-        behavior:"smooth"
+
+        top: 0,
+
+        behavior: "smooth"
+
     });
+
 });
+(function intializeCanteen(){
+    displayCategories();
+    displayFoodItems();
+    displayCart();
+    document.getElementById("year").textContent=new Date().getFullYear();
+    console.log("Campus Canteen intialized successfully");
+})();
