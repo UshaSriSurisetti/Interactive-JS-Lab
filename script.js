@@ -811,9 +811,21 @@ function displayFoodItems() {
         });
 
     }
+    //To update food item count
 
     document.getElementById("menuMessage").textContent =
         filteredFoods.length + " food item(s) found.";
+    // Apply Vanilla Tilt.js to food cards
+    if(typeof VanillaTilt!=="undefined"){
+        VanillaTilt.init(
+            document.querySelectorAll(".food-card"),{
+                max:12,
+                speed:400,
+                glare:true,
+                "Max-glare":0.2
+            }
+        );
+    }
 
 }
 
