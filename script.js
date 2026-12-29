@@ -1182,3 +1182,21 @@ backToTopButton.addEventListener("click", function () {
     document.getElementById("year").textContent=new Date().getFullYear();
     console.log("Campus Canteen intialized successfully");
 })();
+//-TypeWrite Animation
+const typewriter=new Typewriter('#typewriter',{
+    loop:true,
+    delay:75,
+    deletespeed:40,
+    cursor:'|'
+});
+typewriter
+.typeString('Welcome to RGUKT Canteen')
+.pauseFor(1500)
+.deleteAll()
+.typeString('order your favourite Food!')
+.pauseFor(1500)
+.deleteAll()
+.typeString('Fresh Food ,Happy Campus!')
+.pauseFor(1500)
+.deleteAll()
+.start();
